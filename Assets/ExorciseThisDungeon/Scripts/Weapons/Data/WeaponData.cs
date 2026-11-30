@@ -4,20 +4,19 @@ using UnityEngine;
 public class WeaponData : ScriptableObject
 {
     [Header("Identity")]
-
     [SerializeField] private string _weaponName;
 
     [Header("General")]
-    [SerializeField] private int _damage;
+    [SerializeField] private float _damage;
     [SerializeField] private float _fireRate;
 
     public string DisplayName => _weaponName;
-    public int Damage => _damage;
+    public float Damage => _damage;
     public float FireRate => _fireRate;
 
     private void OnValidate()
     {
-        if (_damage < 0) _damage = 0;
-        if (_fireRate < 0) _fireRate = 0.01f;
+        if (_damage < 0f) _damage = 0f;
+        if (_fireRate < 0f) _fireRate = 0.01f;
     }
 }

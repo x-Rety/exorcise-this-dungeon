@@ -3,11 +3,11 @@ using UnityEngine;
 
 public class Health : MonoBehaviour, IDamageable
 {
-    [SerializeField] private int _hp = 1;
+    [SerializeField] private float _hp = 1f;
 
     public bool IsDead { get; private set; } = false;
 
-    public int HP
+    public float HP
     {
         get => _hp;
 
@@ -15,16 +15,16 @@ public class Health : MonoBehaviour, IDamageable
         {
             if (IsDead) return;
 
-            _hp = Mathf.Clamp(value, 0, 100);
+            _hp = Mathf.Clamp(value, 0f, 100f);
 
-            if (_hp <= 0) 
+            if (_hp <= 0f) 
                 Die();
         }
     }
 
     public event Action OnDeath;
 
-    public void TakeDamage(int amount)
+    public void TakeDamage(float amount)
     {
         if (IsDead) return;
 
