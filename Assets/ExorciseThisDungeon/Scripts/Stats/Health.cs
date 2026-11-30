@@ -16,12 +16,14 @@ public class Health : MonoBehaviour, IDamageable
             if (IsDead) return;
 
             _hp = Mathf.Clamp(value, 0f, 100f);
+            HealthChanged?.Invoke(HP);
 
             if (_hp <= 0f) 
                 Die();
         }
     }
 
+    public event Action<float> HealthChanged;
     public event Action OnDeath;
 
     public void TakeDamage(float amount)
@@ -34,6 +36,7 @@ public class Health : MonoBehaviour, IDamageable
     private void Die()
     {
         if (IsDead) return;
+
         IsDead = true;
         OnDeath?.Invoke();
 
