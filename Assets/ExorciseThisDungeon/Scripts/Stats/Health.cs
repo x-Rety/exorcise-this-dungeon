@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class Health : MonoBehaviour, IDamageable
 {
+    public event Action<float> HealthChanged;
+    public event Action OnDeath;
+
     [SerializeField] private float _hp = 1f;
 
     public bool IsDead { get; private set; } = false;
@@ -18,13 +21,10 @@ public class Health : MonoBehaviour, IDamageable
             _hp = Mathf.Clamp(value, 0f, 100f);
             HealthChanged?.Invoke(HP);
 
-            if (_hp <= 0f) 
+            if (_hp <= 0f)
                 Die();
         }
     }
-
-    public event Action<float> HealthChanged;
-    public event Action OnDeath;
 
     public void TakeDamage(float amount)
     {
