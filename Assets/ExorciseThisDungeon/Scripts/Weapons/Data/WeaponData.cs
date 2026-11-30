@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Weapon_New", menuName = "Configs/Weapons/Weapon data", order = 0)]
+[CreateAssetMenu(fileName = "Weapon_New", menuName = "Game Data/Weapon data", order = 0)]
 public class WeaponData : ScriptableObject
 {
     [Header("Identity")]
