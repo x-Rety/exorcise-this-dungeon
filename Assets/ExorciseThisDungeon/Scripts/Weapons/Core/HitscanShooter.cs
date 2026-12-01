@@ -6,28 +6,40 @@ public class HitscanShooter : MonoBehaviour, IShooter
 
     [SerializeField] private LayerMask _hitLayers = Physics.DefaultRaycastLayers;
 
-    public void Shoot(Vector3 origin, Vector3 direction, WeaponData data)
+    public ShotResult Shoot(Vector3 origin, Vector3 direction, WeaponData data)
     {
+        ShotResult result = CreateShotResult(origin, direction, data);
+
         if (Physics.Raycast(
             origin,
             direction,
             out RaycastHit hit,
             _maxDistance,
             _hitLayers,
-            QueryTriggerInteraction.Ignore)
-            )
+            QueryTriggerInteraction.Ignore))
         {
-            Debug.DrawRay(origin, direction * hit.distance, Color.green, 10f);
+            result.Hit = true;
+            result.EndPoint = hit.point;
+            result.HitNormal = hit.normal;
+            result.HitCollider = hit.collider;
 
             if (hit.collider.TryGetComponent(out IDamageable damageable))
             {
                 damageable.TakeDamage(data.Damage);
             }
         }
-        else
-        {
-            Debug.DrawRay(origin, direction * _maxDistance, Color.red, 10f);
-        }
 
+        return result;
+    }
+
+    private ShotResult CreateShotResult(Vector3 origin, Vector3 direction, WeaponData data)
+    {
+        return new ShotResult
+        {
+            Origin = origin,
+            EndPoint = origin + direction * data.MaxDistance,
+            Hit = false,
+            Data = data
+        };
     }
 }

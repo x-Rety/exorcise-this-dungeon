@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class WeaponController : MonoBehaviour
 {
+    public event Action<ShotResult> Fired;
+
     [Header("References")]
     [SerializeField] private WeaponData _weaponData;
     [SerializeField] private WeaponInput _input;
@@ -62,7 +65,8 @@ public class WeaponController : MonoBehaviour
         Vector3 origin = muzzle.position;
         Vector3 direction = muzzle.forward;
 
-        _shooter.Shoot(origin, direction, _weaponData);
+        ShotResult result = _shooter.Shoot(origin, direction, _weaponData);
+        Fired?.Invoke(result);
     }
 
 #if UNITY_EDITOR
