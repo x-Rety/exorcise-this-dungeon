@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Test_DamageThisObject : MonoBehaviour
 {
-    public int DamageValue = 1;
+    public float DamageValue = 1f;
 
     [ContextMenu("Damage This Object")]
     public void DamageThis()
