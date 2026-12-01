@@ -2324,6 +2324,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Weapon::WeaponInput
   _fireAction: {fileID: 7559750802758589116, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
+--- !u!114 &937451011658130833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889830973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b98e3c59c7356c54c8279b807d16871b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weapon::VisualDrawRay
 --- !u!1001 &1172265338468302350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2643,6 +2655,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3460151021856866659, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 937451011658130825}
+    - targetCorrespondingSourceObject: {fileID: 3460151021856866659, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 937451011658130833}
   m_SourcePrefab: {fileID: 100100000, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
