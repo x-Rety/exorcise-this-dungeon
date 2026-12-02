@@ -1,10 +1,7 @@
 {
-    "name": "Weapon",
-    "rootNamespace": "",
-    "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c",
-        "GUID:b49359864de5450479ffadfd7b4dd5e6"
-    ],
+    "name": "ExorciseThisDungeon.Stats",
+    "rootNamespace": "ExorciseThisDungeon.Stats",
+    "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

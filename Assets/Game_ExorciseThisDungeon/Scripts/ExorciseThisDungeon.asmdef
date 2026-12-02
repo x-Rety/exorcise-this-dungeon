@@ -1,6 +1,6 @@
 {
-    "name": "Scripts",
-    "rootNamespace": "",
+    "name": "ExorciseThisDungeon",
+    "rootNamespace": "ExorciseThisDungeon",
     "references": [
         "GUID:e03f9b08de18a674ea31f01632a9bf00",
         "GUID:343deaaf83e0cee4ca978e7df0b80d21",
