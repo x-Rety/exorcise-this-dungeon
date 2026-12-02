@@ -2,44 +2,47 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class WeaponInput : MonoBehaviour
+namespace ExorciseThisDungeon.Weapons.Input
 {
-    public event Action FirePressed;
-
-    [SerializeField] private InputActionReference _fireAction;
-
-    public bool FireHeld { get; private set; }
-
-    private void OnEnable()
+    public class WeaponInput : MonoBehaviour
     {
-        if (_fireAction == null) return;
+        public event Action FirePressed;
 
-        _fireAction.action.Enable();
+        [SerializeField] private InputActionReference _fireAction;
 
-        _fireAction.action.started += OnFireStarted;
-        _fireAction.action.canceled += OnFireCanceled;
-    }
+        public bool FireHeld { get; private set; }
 
-    private void OnDisable()
-    {
-        if (_fireAction == null) return;
+        private void OnEnable()
+        {
+            if (_fireAction == null) return;
 
-        _fireAction.action.Disable();
+            _fireAction.action.Enable();
 
-        _fireAction.action.started -= OnFireStarted;
-        _fireAction.action.canceled -= OnFireCanceled;
+            _fireAction.action.started += OnFireStarted;
+            _fireAction.action.canceled += OnFireCanceled;
+        }
 
-        FireHeld = false;
-    }
+        private void OnDisable()
+        {
+            if (_fireAction == null) return;
 
-    private void OnFireStarted(InputAction.CallbackContext context)
-    {
-        FireHeld = true;
-        FirePressed?.Invoke();
-    }
+            _fireAction.action.Disable();
 
-    private void OnFireCanceled(InputAction.CallbackContext context)
-    {
-        FireHeld = false;
+            _fireAction.action.started -= OnFireStarted;
+            _fireAction.action.canceled -= OnFireCanceled;
+
+            FireHeld = false;
+        }
+
+        private void OnFireStarted(InputAction.CallbackContext context)
+        {
+            FireHeld = true;
+            FirePressed?.Invoke();
+        }
+
+        private void OnFireCanceled(InputAction.CallbackContext context)
+        {
+            FireHeld = false;
+        }
     }
 }

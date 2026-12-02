@@ -1,29 +1,32 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Weapon_New", menuName = "Game Data/Weapon data", order = 0)]
-public class WeaponData : ScriptableObject
+namespace ExorciseThisDungeon.Weapons.Data
 {
-    [Header("Identity")]
-    [SerializeField] private string _weaponName = "New";
-
-    [Header("General")]
-    [SerializeField] private float _damage = 1f;
-    [SerializeField] private float _fireRate;
-    [SerializeField] private bool _isAutomatic = false;
-    [SerializeField] private float _maxDistance = 100f;
-    [SerializeField] private bool _showTracer = true;
-
-    public string DisplayName => _weaponName;
-    public float Damage => _damage;
-    public float FireRate => _fireRate;
-    public bool IsAutomatic => _isAutomatic;
-    public float MaxDistance => _maxDistance;
-    public bool ShowTracer => _showTracer;
-
-    private void OnValidate()
+    [CreateAssetMenu(fileName = "Weapon_New", menuName = "Game Data/Weapon data", order = 0)]
+    public class WeaponData : ScriptableObject
     {
-        if (_damage < 0f) _damage = 0f;
-        if (_fireRate < 0f) _fireRate = 0.02f;
-        if (_maxDistance < 0f) _maxDistance = 0f;
+        [Header("Identity")]
+        [SerializeField] private string _weaponName = "New";
+
+        [Header("General")]
+        [SerializeField] private float _damage = 1f;
+        [SerializeField] private float _fireRate;
+        [SerializeField] private bool _isAutomatic = false;
+        [SerializeField] private float _maxDistance = 100f;
+        [SerializeField] private bool _showTracer = true;
+
+        public string DisplayName => _weaponName;
+        public float Damage => _damage;
+        public float FireRate => _fireRate;
+        public bool IsAutomatic => _isAutomatic;
+        public float MaxDistance => _maxDistance;
+        public bool ShowTracer => _showTracer;
+
+        private void OnValidate()
+        {
+            if (_damage < 0f) _damage = 0f;
+            if (_fireRate < 0f) _fireRate = 0.02f;
+            if (_maxDistance < 0f) _maxDistance = 0f;
+        }
     }
 }

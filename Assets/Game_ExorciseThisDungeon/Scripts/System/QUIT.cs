@@ -1,21 +1,24 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class QUIT : MonoBehaviour
+namespace ExorciseThisDungeon.System
 {
-    private void Update()
+    public class QUIT : MonoBehaviour
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        private void Update()
         {
-            QuitGame();
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                QuitGame();
+            }
         }
-    }
 
-    private void QuitGame()
-    {
-        Application.Quit();
+        private void QuitGame()
+        {
+            Application.Quit();
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
+            UnityEditor.EditorApplication.isPlaying = false;
 #endif
+        }
     }
 }

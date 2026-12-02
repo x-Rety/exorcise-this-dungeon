@@ -1,15 +1,18 @@
 using UnityEngine;
 
-public class Test_DamageThisObject : MonoBehaviour
+namespace ExorciseThisDungeon.Stats
 {
-    public float DamageValue = 1f;
-
-    [ContextMenu("Damage This Object")]
-    public void DamageThis()
+    public class Test_DamageThisObject : MonoBehaviour
     {
-        if (gameObject.TryGetComponent<IDamageable>(out var damageableTarget))
+        public float DamageValue = 1f;
+
+        [ContextMenu("Damage This Object")]
+        public void DamageThis()
         {
-            damageableTarget.TakeDamage(DamageValue);
+            if (gameObject.TryGetComponent<IDamageable>(out var damageableTarget))
+            {
+                damageableTarget.TakeDamage(DamageValue);
+            }
         }
     }
 }

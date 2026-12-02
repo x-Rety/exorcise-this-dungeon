@@ -1,20 +1,23 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class FollowPlayer : MonoBehaviour
+namespace ExorciseThisDungeon.Enemy
 {
-    [SerializeField] private Transform _target;
-    private NavMeshAgent _agent;
-
-    private void Awake()
+    public class FollowPlayer : MonoBehaviour
     {
-        _agent = GetComponent<NavMeshAgent>();
-    }
+        [SerializeField] private Transform _target;
+        private NavMeshAgent _agent;
 
-    private void Update()
-    {
-        if (_target == null) return;
+        private void Awake()
+        {
+            _agent = GetComponent<NavMeshAgent>();
+        }
+
+        private void Update()
+        {
+            if (_target == null) return;
         
-        _agent.SetDestination(_target.position);
+            _agent.SetDestination(_target.position);
+        }
     }
 }

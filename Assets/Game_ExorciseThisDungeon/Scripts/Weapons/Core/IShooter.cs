@@ -1,6 +1,10 @@
 using UnityEngine;
+using ExorciseThisDungeon.Weapons.Data;
 
-public interface IShooter
+namespace ExorciseThisDungeon.Weapons.Core
 {
-    public ShotResult Shoot(Vector3 origin, Vector3 direction, WeaponData weapon);
+    public interface IShooter
+    {
+        public ShotResult Shoot(Vector3 origin, Vector3 direction, WeaponData weapon);
+    }
 }

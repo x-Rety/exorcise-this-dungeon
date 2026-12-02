@@ -1,112 +1,117 @@
 using System;
 using UnityEngine;
+using ExorciseThisDungeon.Weapons.Data;
+using ExorciseThisDungeon.Weapons.Input;
 
-public class WeaponController : MonoBehaviour
+namespace ExorciseThisDungeon.Weapons.Core
 {
-    public event Action<ShotResult> Fired;
-
-    [Header("References")]
-    [SerializeField] private WeaponData _weaponData;
-    [SerializeField] private WeaponInput _input;
-    [SerializeField] private MonoBehaviour _shooterComponent;
-    [SerializeField] private Transform muzzle;
-
-    private IShooter _shooter;
-    private float _nextFireTime;
-    private float _fireRate;
-    private bool _isAutomatic;
-
-    private void Awake()
+    public class WeaponController : MonoBehaviour
     {
-        _shooter = _shooterComponent as IShooter;
-        _fireRate = _weaponData.FireRate;
-        _isAutomatic = _weaponData.IsAutomatic;
+        public event Action<ShotResult> Fired;
 
-        if (IsValidReferences() == false)
+        [Header("References")]
+        [SerializeField] private WeaponData _weaponData;
+        [SerializeField] private WeaponInput _input;
+        [SerializeField] private MonoBehaviour _shooterComponent;
+        [SerializeField] private Transform muzzle;
+
+        private IShooter _shooter;
+        private float _nextFireTime;
+        private float _fireRate;
+        private bool _isAutomatic;
+
+        private void Awake()
         {
-            this.enabled = false;
-            return;
+            _shooter = _shooterComponent as IShooter;
+            _fireRate = _weaponData.FireRate;
+            _isAutomatic = _weaponData.IsAutomatic;
+
+            if (IsValidReferences() == false)
+            {
+                this.enabled = false;
+                return;
+            }
         }
-    }
 
-    private void OnEnable()
-    {
-        if (_input == null) return;
-        _input.FirePressed += OnFirePressed;
-    }
-
-    private void OnDisable()
-    {
-        if (_input == null) return;
-        _input.FirePressed -= OnFirePressed;
-    }
-
-    private void Update()
-    {
-        if (_input != null && _input.FireHeld && _isAutomatic)
+        private void OnEnable()
         {
-            TryFire();
+            if (_input == null) return;
+            _input.FirePressed += OnFirePressed;
         }
-    }
 
-    private void OnFirePressed()
-    {
-        if (!_isAutomatic)
-            TryFire();
-    }
+        private void OnDisable()
+        {
+            if (_input == null) return;
+            _input.FirePressed -= OnFirePressed;
+        }
 
-    private void TryFire()
-    {
-        if (Time.time < _nextFireTime)
-            return;
+        private void Update()
+        {
+            if (_input != null && _input.FireHeld && _isAutomatic)
+            {
+                TryFire();
+            }
+        }
 
-        _nextFireTime = Time.time + _fireRate;
+        private void OnFirePressed()
+        {
+            if (!_isAutomatic)
+                TryFire();
+        }
 
-        Vector3 origin = muzzle.position;
-        Vector3 direction = muzzle.forward;
+        private void TryFire()
+        {
+            if (Time.time < _nextFireTime)
+                return;
 
-        ShotResult result = _shooter.Shoot(origin, direction, _weaponData);
-        Fired?.Invoke(result);
-    }
+            _nextFireTime = Time.time + _fireRate;
+
+            Vector3 origin = muzzle.position;
+            Vector3 direction = muzzle.forward;
+
+            ShotResult result = _shooter.Shoot(origin, direction, _weaponData);
+            Fired?.Invoke(result);
+        }
 
 #if UNITY_EDITOR
-    private bool IsValidReferences()
-    {
-        if (_shooterComponent == null || _shooter == null)
+        private bool IsValidReferences()
         {
-            Debug.LogError("No Shooter ref", this);
-            return false;
+            if (_shooterComponent == null || _shooter == null)
+            {
+                Debug.LogError("No Shooter ref", this);
+                return false;
+            }
+
+            if (_weaponData == null)
+            {
+                Debug.LogError("No Data ref", this);
+                return false;
+            }
+
+            if (_input == null)
+            {
+                Debug.LogError("No Input ref", this);
+                return false;
+            }
+
+            if (muzzle == null)
+            {
+                Debug.LogError("No Muzzle ref", this);
+                return false;
+            }
+
+            return true;
+
         }
 
-        if (_weaponData == null)
+        private void OnValidate()
         {
-            Debug.LogError("No Data ref", this);
-            return false;
+            if (_shooterComponent != null && _shooterComponent is not IShooter)
+            {
+                Debug.LogError($"{_shooterComponent} not realizing IShooter!", this);
+                _shooterComponent = null;
+            }
         }
-
-        if (_input == null)
-        {
-            Debug.LogError("No Input ref", this);
-            return false;
-        }
-
-        if (muzzle == null)
-        {
-            Debug.LogError("No Muzzle ref", this);
-            return false;
-        }
-
-        return true;
-
-    }
-
-    private void OnValidate()
-    {
-        if (_shooterComponent != null && _shooterComponent is not IShooter)
-        {
-            Debug.LogError($"{_shooterComponent} not realizing IShooter!", this);
-            _shooterComponent = null;
-        }
-    }
 #endif
+    }
 }

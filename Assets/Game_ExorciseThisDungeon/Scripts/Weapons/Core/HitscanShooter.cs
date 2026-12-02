@@ -1,45 +1,50 @@
 using UnityEngine;
+using ExorciseThisDungeon.Stats;
+using ExorciseThisDungeon.Weapons.Data;
 
-public class HitscanShooter : MonoBehaviour, IShooter
+namespace ExorciseThisDungeon.Weapons.Core
 {
-    private const float _maxDistance = 100f;
-
-    [SerializeField] private LayerMask _hitLayers = Physics.DefaultRaycastLayers;
-
-    public ShotResult Shoot(Vector3 origin, Vector3 direction, WeaponData data)
+    public class HitscanShooter : MonoBehaviour, IShooter
     {
-        ShotResult result = CreateShotResult(origin, direction, data);
+        private const float _maxDistance = 100f;
 
-        if (Physics.Raycast(
-            origin,
-            direction,
-            out RaycastHit hit,
-            _maxDistance,
-            _hitLayers,
-            QueryTriggerInteraction.Ignore))
+        [SerializeField] private LayerMask _hitLayers = Physics.DefaultRaycastLayers;
+
+        public ShotResult Shoot(Vector3 origin, Vector3 direction, WeaponData data)
         {
-            result.Hit = true;
-            result.EndPoint = hit.point;
-            result.HitNormal = hit.normal;
-            result.HitCollider = hit.collider;
+            ShotResult result = CreateShotResult(origin, direction, data);
 
-            if (hit.collider.TryGetComponent(out IDamageable damageable))
+            if (Physics.Raycast(
+                origin,
+                direction,
+                out RaycastHit hit,
+                _maxDistance,
+                _hitLayers,
+                QueryTriggerInteraction.Ignore))
             {
-                damageable.TakeDamage(data.Damage);
+                result.Hit = true;
+                result.EndPoint = hit.point;
+                result.HitNormal = hit.normal;
+                result.HitCollider = hit.collider;
+
+                if (hit.collider.TryGetComponent(out IDamageable damageable))
+                {
+                    damageable.TakeDamage(data.Damage);
+                }
             }
+
+            return result;
         }
 
-        return result;
-    }
-
-    private ShotResult CreateShotResult(Vector3 origin, Vector3 direction, WeaponData data)
-    {
-        return new ShotResult
+        private ShotResult CreateShotResult(Vector3 origin, Vector3 direction, WeaponData data)
         {
-            Origin = origin,
-            EndPoint = origin + direction * data.MaxDistance,
-            Hit = false,
-            Data = data
-        };
+            return new ShotResult
+            {
+                Origin = origin,
+                EndPoint = origin + direction * data.MaxDistance,
+                Hit = false,
+                Data = data
+            };
+        }
     }
 }
