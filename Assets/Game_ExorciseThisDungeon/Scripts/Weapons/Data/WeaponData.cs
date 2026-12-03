@@ -13,14 +13,14 @@ namespace ExorciseThisDungeon.Weapons.Data
         [SerializeField] private float _fireRate;
         [SerializeField] private bool _isAutomatic = false;
         [SerializeField] private float _maxDistance = 100f;
-        [SerializeField] private bool _showTracer = true;
+        [SerializeField] private bool _isShowTracer = true;
 
         public string DisplayName => _weaponName;
         public float Damage => _damage;
         public float FireRate => _fireRate;
         public bool IsAutomatic => _isAutomatic;
         public float MaxDistance => _maxDistance;
-        public bool ShowTracer => _showTracer;
+        public bool IsShowTracer => _isShowTracer;
 
         private void OnValidate()
         {
