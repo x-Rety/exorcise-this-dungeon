@@ -17,4 +17,4 @@ MonoBehaviour:
   _fireRate: 0
   _isAutomatic: 0
   _maxDistance: 100
-  _showTracer: 0
+  _showTracer: 1
