@@ -2186,6 +2186,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 406733970}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1686308291
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1686308292}
+  - component: {fileID: 1686308293}
+  m_Layer: 7
+  m_Name: WeaponTracer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1686308292
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686308291}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 937451011658130819}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1686308293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686308291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60babad83067c694eb0b1364a96d7004, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ExorciseThisDungeon.Weapons::ExorciseThisDungeon.Weapons.Visual.WeaponTracer
+  _tracerPrefab: {fileID: 6639398690993640918, guid: 1aa6b6120cbaf31488f070561b6a2667, type: 3}
+  _poolSize: 32
+  _lifeTime: 0.5
+  _weapon: {fileID: 937451011658130825}
 --- !u!1 &1706645219
 GameObject:
   m_ObjectHideFlags: 0
@@ -3118,7 +3166,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6097910590943101695, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       propertyPath: TopClamp
-      value: 0
+      value: 89
       objectReference: {fileID: 0}
     - target: {fileID: 6097910590943101695, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       propertyPath: JumpHeight
@@ -3126,7 +3174,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6097910590943101695, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       propertyPath: BottomClamp
-      value: 0
+      value: -89
       objectReference: {fileID: 0}
     - target: {fileID: 6097910590943101695, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       propertyPath: JumpTimeout
@@ -3222,7 +3270,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4209232515919979005, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1686308292}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3460151021856866659, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       insertIndex: -1
