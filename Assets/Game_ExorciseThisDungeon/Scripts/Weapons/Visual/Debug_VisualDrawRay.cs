@@ -6,23 +6,23 @@ namespace ExorciseThisDungeon.Weapons.Visual
 {
     public class VisualDrawRay : MonoBehaviour
     {
-        private WeaponController weapon;
+        private WeaponController _weapon;
 
         private void Awake()
         {
-            TryGetComponent<WeaponController>(out weapon);
+            TryGetComponent<WeaponController>(out _weapon);
         }
 
         private void OnEnable()
         {
-            if (weapon == null) return;
-            weapon.Fired += DrawRay;
+            if (_weapon == null) return;
+            _weapon.Fired += DrawRay;
         }
 
         private void OnDisable()
         {
-            if (weapon == null) return;
-            weapon.Fired -= DrawRay;
+            if (_weapon == null) return;
+            _weapon.Fired -= DrawRay;
         }
 
         private void DrawRay(ShotResult result)
