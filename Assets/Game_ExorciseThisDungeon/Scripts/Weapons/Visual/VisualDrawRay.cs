@@ -27,7 +27,8 @@ namespace ExorciseThisDungeon.Weapons.Visual
 
         private void DrawRay(ShotResult result)
         {
-            if (result.Data == null || !result.Data.ShowTracer) return;
+            if (result.Data == null) return;
+            if (result.Data.ShowTracer == false) return;
 
             Color color;
 
