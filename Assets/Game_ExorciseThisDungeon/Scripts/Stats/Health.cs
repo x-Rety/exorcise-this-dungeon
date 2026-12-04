@@ -6,41 +6,47 @@ namespace ExorciseThisDungeon.Stats
     public class Health : MonoBehaviour, IDamageable
     {
         public event Action<float> HealthChanged;
-        public event Action OnDeath;
+        public event Action Died;
 
-        [SerializeField] private float _hp = 1f;
+        [SerializeField] private float _maxHp = 1f;
+        private float _currentHp;
 
         public bool IsDead { get; private set; } = false;
 
-        public float HP
+        public float Hp
         {
-            get => _hp;
+            get => _currentHp;
 
             private set
             {
                 if (IsDead) return;
 
-                _hp = Mathf.Clamp(value, 0f, 100f);
-                HealthChanged?.Invoke(HP);
+                _currentHp = Mathf.Clamp(value, 0f, _maxHp);
+                HealthChanged?.Invoke(Hp);
 
-                if (_hp <= 0f)
-                    Die();
+                if (_currentHp <= 0f)
+                    OnDied();
             }
+        }
+
+        private void Awake()
+        {
+            Hp = _maxHp;
         }
 
         public void TakeDamage(float amount)
         {
             if (IsDead) return;
 
-            HP -= amount;
+            Hp -= amount;
         }
 
-        private void Die()
+        private void OnDied()
         {
             if (IsDead) return;
 
             IsDead = true;
-            OnDeath?.Invoke();
+            Died?.Invoke();
 
             Debug.Log("death");
         }
