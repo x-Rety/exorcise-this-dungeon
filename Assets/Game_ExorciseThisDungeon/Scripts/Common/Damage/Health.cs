@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Stats
+namespace ExorciseThisDungeon.Common.Damage
 {
     public class Health : MonoBehaviour, IDamageable
     {
@@ -12,7 +12,6 @@ namespace ExorciseThisDungeon.Stats
         private float _currentHp;
 
         public bool IsDead { get; private set; } = false;
-
         public float Hp
         {
             get => _currentHp;
@@ -31,7 +30,7 @@ namespace ExorciseThisDungeon.Stats
 
         private void Awake()
         {
-            Hp = _maxHp;
+            _currentHp = _maxHp;
         }
 
         public void TakeDamage(float amount)
@@ -48,7 +47,7 @@ namespace ExorciseThisDungeon.Stats
             IsDead = true;
             Died?.Invoke();
 
-            Debug.Log("death");
+            Debug.Log("death", this);
         }
     }
 }

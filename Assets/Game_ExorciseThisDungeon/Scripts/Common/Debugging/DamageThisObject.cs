@@ -1,9 +1,11 @@
+using ExorciseThisDungeon.Common.Damage;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Stats
+namespace ExorciseThisDungeon.Common.Debugging
 {
-    public class Test_DamageThisObject : MonoBehaviour
+    public class DamageThisObject : MonoBehaviour
     {
+#if UNITY_EDITOR || ENABLE_DEBUG
         public float DamageValue = 1f;
 
         [ContextMenu("Damage This Object")]
@@ -14,5 +16,6 @@ namespace ExorciseThisDungeon.Stats
                 damageableTarget.TakeDamage(DamageValue);
             }
         }
+#endif
     }
 }

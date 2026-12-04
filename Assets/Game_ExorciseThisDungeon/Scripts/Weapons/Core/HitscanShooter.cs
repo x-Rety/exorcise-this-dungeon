@@ -1,6 +1,6 @@
-using UnityEngine;
-using ExorciseThisDungeon.Stats;
+using ExorciseThisDungeon.Common.Damage;
 using ExorciseThisDungeon.Weapons.Data;
+using UnityEngine;
 
 namespace ExorciseThisDungeon.Weapons.Core
 {
@@ -22,10 +22,7 @@ namespace ExorciseThisDungeon.Weapons.Core
                 _hitLayers,
                 QueryTriggerInteraction.Ignore))
             {
-                result.Hit = true;
-                result.EndPoint = hit.point;
-                result.HitNormal = hit.normal;
-                result.HitCollider = hit.collider;
+                result = CreateHitShotResult(in result, hit.point, hit.collider, hit.normal);
 
                 if (hit.collider.TryGetComponent(out IDamageable damageable))
                 {
@@ -44,6 +41,20 @@ namespace ExorciseThisDungeon.Weapons.Core
                 EndPoint = origin + direction * data.MaxDistance,
                 Hit = false,
                 Data = data
+            };
+        }
+
+        private ShotResult CreateHitShotResult(in ShotResult prevResult, Vector3 endPoint, Collider collider, Vector3 normal)
+        {
+            return new ShotResult
+
+            {
+                Origin = prevResult.Origin,
+                Data = prevResult.Data,
+                EndPoint = endPoint,
+                Hit = true,
+                HitCollider = collider,
+                HitNormal = normal
             };
         }
     }

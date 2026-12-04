@@ -1,11 +1,12 @@
-using UnityEngine;
 using ExorciseThisDungeon.Weapons.Core;
 using ExorciseThisDungeon.Weapons.Data;
+using UnityEngine;
 
-namespace ExorciseThisDungeon.Weapons.Visual
+namespace ExorciseThisDungeon.Weapons.Debugging
 {
     public class VisualDrawRay : MonoBehaviour
     {
+#if UNITY_EDITOR || ENABLE_DEBUG
         private WeaponController _weapon;
 
         private void Awake()
@@ -25,7 +26,7 @@ namespace ExorciseThisDungeon.Weapons.Visual
             _weapon.Fired -= DrawRay;
         }
 
-        private void DrawRay(ShotResult result)
+        private void DrawRay(in ShotResult result)
         {
             if (result.Data == null) return;
             if (result.Data.IsShowTracer == false) return;
@@ -43,5 +44,6 @@ namespace ExorciseThisDungeon.Weapons.Visual
 
             Debug.DrawLine(result.Origin, result.EndPoint, color, 5f);
         }
+#endif
     }
 }
