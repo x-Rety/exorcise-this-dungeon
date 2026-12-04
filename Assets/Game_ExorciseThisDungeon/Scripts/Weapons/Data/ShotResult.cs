@@ -2,13 +2,13 @@ using UnityEngine;
 
 namespace ExorciseThisDungeon.Weapons.Data
 {
-    public struct ShotResult
+    public readonly struct ShotResult
     {
-        public Vector3 Origin;
-        public Vector3 EndPoint;
-        public bool Hit;
-        public Vector3 HitNormal;
-        public Collider HitCollider;
-        public WeaponData Data;
+        public Vector3 Origin { get; init; }
+        public Vector3 EndPoint { get; init; }
+        public bool Hit { get; init; }
+        public Vector3 HitNormal { get; init; }
+        public Collider HitCollider { get; init; }
+        public WeaponData Data { get; init; }
     }
 }

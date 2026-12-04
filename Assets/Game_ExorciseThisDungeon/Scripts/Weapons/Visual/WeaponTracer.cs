@@ -59,18 +59,18 @@ namespace ExorciseThisDungeon.Weapons.Visual
             for (int i = 0; i < _poolSize; i++)
             {
                 if (_pool[i].enabled && Time.time >= _expireTime[i])
-                    _pool[i]. enabled = false;
+                    _pool[i].enabled = false;
             }
         }
 
-        private void OnFired(ShotResult result)
+        private void OnFired(in ShotResult result)
         {
             if (result.Data == null || result.Data.IsShowTracer == false) return;
 
             DrawLine(result);
         }
 
-        private void DrawLine(ShotResult result)
+        private void DrawLine(in ShotResult result)
         {
             LineRenderer line = _pool[_nextIndex];
             line.SetPosition(0, result.Origin);

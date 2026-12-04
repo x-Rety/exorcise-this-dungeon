@@ -1,13 +1,14 @@
-using System;
-using UnityEngine;
 using ExorciseThisDungeon.Weapons.Data;
 using ExorciseThisDungeon.Weapons.Input;
+using UnityEngine;
 
 namespace ExorciseThisDungeon.Weapons.Core
 {
+    public delegate void ShotHandler(in ShotResult result);
+
     public class WeaponController : MonoBehaviour
     {
-        public event Action<ShotResult> Fired;
+        public event ShotHandler Fired;
 
         [Header("References")]
         [SerializeField] private WeaponData _weaponData;
@@ -70,7 +71,7 @@ namespace ExorciseThisDungeon.Weapons.Core
             Vector3 direction = muzzle.forward;
 
             ShotResult result = _shooter.Shoot(origin, direction, _weaponData);
-            Fired?.Invoke(result);
+            Fired?.Invoke(in result);
         }
 
 #if UNITY_EDITOR

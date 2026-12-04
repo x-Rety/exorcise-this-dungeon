@@ -1,4 +1,4 @@
-namespace ExorciseThisDungeon.Stats
+namespace ExorciseThisDungeon.Common.Damage
 {
     public interface IDamageable
     {

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace ExorciseThisDungeon.Enemy
+namespace ExorciseThisDungeon.Enemy.AI
 {
     public class FollowPlayer : MonoBehaviour
     {
@@ -16,7 +16,7 @@ namespace ExorciseThisDungeon.Enemy
         private void Update()
         {
             if (_target == null) return;
-        
+
             _agent.SetDestination(_target.position);
         }
     }

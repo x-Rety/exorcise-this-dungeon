@@ -2,8 +2,8 @@
     "name": "ExorciseThisDungeon.Weapons",
     "rootNamespace": "ExorciseThisDungeon.Weapons",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c",
-        "GUID:b49359864de5450479ffadfd7b4dd5e6"
+        "GUID:e445fb82c7b387d48bdecf545f8edf7e",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

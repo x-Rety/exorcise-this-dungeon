@@ -1,5 +1,5 @@
-using UnityEngine;
 using ExorciseThisDungeon.Weapons.Data;
+using UnityEngine;
 
 namespace ExorciseThisDungeon.Weapons.Core
 {

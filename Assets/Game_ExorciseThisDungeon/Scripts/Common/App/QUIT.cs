@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace ExorciseThisDungeon.System
+namespace ExorciseThisDungeon.Common.App
 {
     public class QUIT : MonoBehaviour
     {
