@@ -10,7 +10,7 @@ namespace ExorciseThisDungeon.Weapons.Input
 
         [SerializeField] private InputActionReference _fireAction;
 
-        public bool FireHeld { get; private set; }
+        public bool IsFireHeld { get; private set; }
 
         private void OnEnable()
         {
@@ -31,18 +31,18 @@ namespace ExorciseThisDungeon.Weapons.Input
             _fireAction.action.started -= OnFireStarted;
             _fireAction.action.canceled -= OnFireCanceled;
 
-            FireHeld = false;
+            IsFireHeld = false;
         }
 
         private void OnFireStarted(InputAction.CallbackContext context)
         {
-            FireHeld = true;
+            IsFireHeld = true;
             FirePressed?.Invoke();
         }
 
         private void OnFireCanceled(InputAction.CallbackContext context)
         {
-            FireHeld = false;
+            IsFireHeld = false;
         }
     }
 }

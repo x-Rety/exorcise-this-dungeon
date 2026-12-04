@@ -47,7 +47,7 @@ namespace ExorciseThisDungeon.Weapons.Core
 
         private void Update()
         {
-            if (_input != null && _input.FireHeld && _isAutomatic)
+            if (_input != null && _input.IsFireHeld && _isAutomatic)
             {
                 TryFire();
             }
