@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4515651277296071209}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: PlayerCameraRoot
   m_TagString: CinemachineTarget
   m_Icon: {fileID: 0}
@@ -31,6 +31,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4209232515919979005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2466919829179879240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2660459826682772498}
+  - component: {fileID: 2051342731994071441}
+  m_Layer: 7
+  m_Name: WeaponTracer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2660459826682772498
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2466919829179879240}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4209232515919979005}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2051342731994071441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2466919829179879240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60babad83067c694eb0b1364a96d7004, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ExorciseThisDungeon.Weapons::ExorciseThisDungeon.Weapons.Visual.WeaponTracer
+  _tracerPrefab: {fileID: 6639398690993640918, guid: 1aa6b6120cbaf31488f070561b6a2667, type: 3}
+  _poolSize: 32
+  _lifeTime: 0.5
+  _weapon: {fileID: 8992498017984810642}
 --- !u!1 &3107016394199708278
 GameObject:
   m_ObjectHideFlags: 0
@@ -42,7 +90,7 @@ GameObject:
   - component: {fileID: 9128303302141082714}
   - component: {fileID: 1681138619156500276}
   - component: {fileID: 5357336590516938243}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: UI_EventSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,7 +170,7 @@ GameObject:
   - component: {fileID: 3915238853229945778}
   - component: {fileID: 8319064708706383170}
   - component: {fileID: 2479082925682742916}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -238,7 +286,11 @@ GameObject:
   - component: {fileID: 2208772008896003375}
   - component: {fileID: 5903407856725665939}
   - component: {fileID: 3418583195193300105}
-  m_Layer: 6
+  - component: {fileID: 1059583484469386563}
+  - component: {fileID: 6831368396613788167}
+  - component: {fileID: 8992498017984810642}
+  - component: {fileID: 2609130539994517116}
+  m_Layer: 7
   m_Name: PlayerCapsule
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -260,6 +312,7 @@ Transform:
   m_Children:
   - {fileID: 4515651277296071209}
   - {fileID: 7343954794001565015}
+  - {fileID: 2660459826682772498}
   m_Father: {fileID: 7742307520457215566}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &8004188673374724968
@@ -302,10 +355,10 @@ MonoBehaviour:
   MoveSpeed: 6
   SprintSpeed: 12
   RotationSpeed: 1
-  SpeedChangeRate: 10
-  JumpHeight: 1.2
-  Gravity: -15
-  JumpTimeout: 0.1
+  SpeedChangeRate: 100
+  JumpHeight: 2.2
+  Gravity: -30
+  JumpTimeout: 0
   FallTimeout: 0.15
   Grounded: 1
   GroundedOffset: -0.14
@@ -451,6 +504,62 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &1059583484469386563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3460151021856866659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29e9e17c229a4cb49bbd58e20fc39ec3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weapon::WeaponInput
+  _fireAction: {fileID: 7559750802758589116, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
+--- !u!114 &6831368396613788167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3460151021856866659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db95592f72de16c4ab346a22df148336, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weapon::HitscanShooter
+  _hitLayers:
+    serializedVersion: 2
+    m_Bits: 321
+--- !u!114 &8992498017984810642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3460151021856866659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a90e30214a87d814fbc96b77f57610e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weapon::WeaponController
+  _weaponData: {fileID: 11400000, guid: 3a1845c14b9b34946be44d5360b1af7a, type: 2}
+  _input: {fileID: 1059583484469386563}
+  _shooterComponent: {fileID: 6831368396613788167}
+  muzzle: {fileID: 4515651277296071209}
+--- !u!114 &2609130539994517116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3460151021856866659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b98e3c59c7356c54c8279b807d16871b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weapon::VisualDrawRay
 --- !u!1 &6755194062700796754
 GameObject:
   m_ObjectHideFlags: 0
@@ -460,7 +569,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7742307520457215566}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -498,7 +607,7 @@ GameObject:
   - component: {fileID: 6952291353619069856}
   - component: {fileID: 3001345868807340813}
   - component: {fileID: 5377235629440336728}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: PlayerFollowCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -619,7 +728,7 @@ GameObject:
   - component: {fileID: 240031678674534959}
   - component: {fileID: 9062779716854137856}
   - component: {fileID: 7014646208516775025}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: MainCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -634,7 +743,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9043648892037426025}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1.4100014, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

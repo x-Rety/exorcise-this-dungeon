@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: 256366702646342189}
   - component: {fileID: 5937929991614134772}
   - component: {fileID: 2221971408430605972}
-  m_Layer: 6
-  m_Name: Enemy_Test
+  - component: {fileID: 2073930618510822097}
+  m_Layer: 8
+  m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -121,6 +122,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Scripts::FollowPlayer
   _target: {fileID: 0}
+--- !u!114 &2073930618510822097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5410480019317707638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5b8b564446160a4fb01df8374e85d99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Scripts::Health
+  _maxHp: 1
 --- !u!1 &6341616864263320541
 GameObject:
   m_ObjectHideFlags: 0
@@ -132,7 +146,7 @@ GameObject:
   - component: {fileID: 9136564678745010273}
   - component: {fileID: 4088082209891287437}
   - component: {fileID: 2236826437263658867}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
