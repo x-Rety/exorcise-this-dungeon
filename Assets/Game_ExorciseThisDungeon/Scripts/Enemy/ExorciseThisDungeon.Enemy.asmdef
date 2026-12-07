@@ -1,0 +1,17 @@
+{
+    "name": "ExorciseThisDungeon.Enemy",
+    "rootNamespace": "ExorciseThisDungeon.Enemy",
+    "references": [
+        "GUID:e445fb82c7b387d48bdecf545f8edf7e",
+        "GUID:8c4dd21966739024fbd72155091d199e"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

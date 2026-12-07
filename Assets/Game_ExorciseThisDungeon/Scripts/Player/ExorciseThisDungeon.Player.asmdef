@@ -1,0 +1,17 @@
+{
+    "name": "ExorciseThisDungeon.Player",
+    "rootNamespace": "ExorciseThisDungeon.Player",
+    "references": [
+        "GUID:e445fb82c7b387d48bdecf545f8edf7e",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
