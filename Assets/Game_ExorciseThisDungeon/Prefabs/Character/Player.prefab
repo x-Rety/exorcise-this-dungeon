@@ -404,7 +404,7 @@ MonoBehaviour:
   sprint: 0
   analogMovement: 0
   lookFromTouch: 0
-  cursorLocked: 0
+  cursorLocked: 1
   cursorInputForLook: 1
 --- !u!114 &3418583195193300105
 MonoBehaviour:
