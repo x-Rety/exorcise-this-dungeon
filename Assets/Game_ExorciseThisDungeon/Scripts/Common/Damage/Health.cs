@@ -44,10 +44,8 @@ namespace ExorciseThisDungeon.Common.Damage
         {
             if (IsDead) return;
 
-            IsDead = true;
             Died?.Invoke();
-
-            Debug.Log("death", this);
+            IsDead = true;
         }
     }
 }
