@@ -566,7 +566,7 @@ GameObject:
   - component: {fileID: 7626321319309004820}
   - component: {fileID: 6236882853372040123}
   m_Layer: 0
-  m_Name: GreyBoxRoom
+  m_Name: GrayBoxRoom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
