@@ -4,34 +4,33 @@ using UnityEngine;
 
 namespace ExorciseThisDungeon.Enemy.Death
 {
+    [RequireComponent(typeof(Health), typeof(FollowPlayer))]
+    [RequireComponent(typeof(CapsuleCollider), typeof(Rigidbody))]
     public class EnemyDeathHandler : MonoBehaviour
     {
-        private Health _health;
+        [SerializeField] private MeshRenderer _mesh;
 
+        private Health _health;
         private FollowPlayer _ai;
         private CapsuleCollider _col;
         private Rigidbody _rb;
-        private MeshRenderer _mesh;
 
         private void Awake()
         {
-            if (IsValidRefs() == false)
-            {
-                enabled = false;
-                return;
-            }
+            _health = GetComponent<Health>();
+            _ai = GetComponent<FollowPlayer>();
+            _col = GetComponent<CapsuleCollider>();
+            _rb = GetComponent<Rigidbody>();
         }
 
         private void OnEnable()
         {
-            if (_health != null)
-                _health.Died += HandleDeath;
+            _health.Died += HandleDeath;
         }
 
         private void OnDisable()
         {
-            if (_health != null)
-                _health.Died -= HandleDeath;
+            _health.Died -= HandleDeath;
         }
 
         private void HandleDeath()
@@ -43,13 +42,14 @@ namespace ExorciseThisDungeon.Enemy.Death
             enabled = false;
         }
 
-        private bool IsValidRefs()
+#if UNITY_EDITOR
+        private void OnValidate()
         {
-            return TryGetComponent(out _health)
-                && TryGetComponent(out _ai)
-                && TryGetComponent(out _col)
-                && TryGetComponent(out _rb)
-                && (_mesh = GetComponentInChildren<MeshRenderer>(true)) != null;
+            if (_mesh == null)
+            {
+                _mesh = GetComponentInChildren<MeshRenderer>(true);
+            }
         }
+#endif
     }
 }
