@@ -187,7 +187,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6b911390c5825014e8377183a7837d3f, type: 2}
+  - {fileID: 2100000, guid: a67541ae08ae9a14f9b48fbfd14c547b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -645,6 +645,8 @@ GameObject:
   - component: {fileID: 4015967634860533348}
   - component: {fileID: 5241021183243618886}
   - component: {fileID: 1509349243458743583}
+  - component: {fileID: 573364664826339599}
+  - component: {fileID: 8795770911525133946}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -660,7 +662,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8984550566700339260}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3, y: -0.3449986, z: -16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -761,7 +763,6 @@ MonoBehaviour:
   sprint: 0
   analogMovement: 0
   lookFromTouch: 0
-  cursorLocked: 1
   cursorInputForLook: 1
 --- !u!114 &5607669342760330161
 MonoBehaviour:
@@ -917,3 +918,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b98e3c59c7356c54c8279b807d16871b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Weapon::VisualDrawRay
+--- !u!114 &573364664826339599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8984550566700339260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5b8b564446160a4fb01df8374e85d99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ExorciseThisDungeon.Common::ExorciseThisDungeon.Common.Damage.Health
+  _maxHp: 1
+--- !u!114 &8795770911525133946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8984550566700339260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b510d273f3f0f24db6d0df3090382dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ExorciseThisDungeon.Player::ExorciseThisDungeon.Player.Death.PlayerDeathHandler
