@@ -3,7 +3,8 @@
     "rootNamespace": "ExorciseThisDungeon.Player",
     "references": [
         "GUID:e445fb82c7b387d48bdecf545f8edf7e",
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:603c4cd99f566d64a97e62c2e7ac78ac"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

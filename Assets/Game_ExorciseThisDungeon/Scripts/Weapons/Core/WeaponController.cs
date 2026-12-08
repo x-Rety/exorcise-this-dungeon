@@ -37,13 +37,13 @@ namespace ExorciseThisDungeon.Weapons.Core
         private void OnEnable()
         {
             if (_input == null) return;
-            _input.FirePressed += OnFirePressed;
+            _input.FirePressed += HandleFirePressed;
         }
 
         private void OnDisable()
         {
             if (_input == null) return;
-            _input.FirePressed -= OnFirePressed;
+            _input.FirePressed -= HandleFirePressed;
         }
 
         private void Update()
@@ -54,7 +54,7 @@ namespace ExorciseThisDungeon.Weapons.Core
             }
         }
 
-        private void OnFirePressed()
+        private void HandleFirePressed()
         {
             if (!_isAutomatic)
                 TryFire();

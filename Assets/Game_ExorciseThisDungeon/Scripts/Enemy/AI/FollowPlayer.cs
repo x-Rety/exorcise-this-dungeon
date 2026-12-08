@@ -21,13 +21,13 @@ namespace ExorciseThisDungeon.Enemy.AI
         private void OnEnable()
         {
                 _agent.enabled = true;
-                _health.Died += OnDeath;
+                _health.Died += HandleDeath;
         }
 
         private void OnDisable()
         {
                 _agent.enabled = false;
-                _health.Died -= OnDeath;
+                _health.Died -= HandleDeath;
         }
 
         private void Update()
@@ -37,7 +37,7 @@ namespace ExorciseThisDungeon.Enemy.AI
             _agent.SetDestination(_target.position);
         }
 
-        private void OnDeath()
+        private void HandleDeath()
         {
             enabled = false;;
         }
