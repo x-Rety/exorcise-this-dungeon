@@ -121,8 +121,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04bca6e4dbd235045a61105315c0eec1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Scripts::FollowPlayer
-  _target: {fileID: 0}
+  m_EditorClassIdentifier: ExorciseThisDungeon.Enemy::ExorciseThisDungeon.Enemy.AI.FollowPlayer
+  _target: {fileID: 5895723500759929413, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
 --- !u!114 &2073930618510822097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfcfd08be0b475348818bb4f79b6e312, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ExorciseThisDungeon.Enemy::ExorciseThisDungeon.Enemy.Death.EnemyDeathHandler
+  _mesh: {fileID: 2236826437263658867}
 --- !u!1 &6341616864263320541
 GameObject:
   m_ObjectHideFlags: 0
