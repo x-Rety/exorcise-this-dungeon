@@ -18,8 +18,8 @@ namespace ExorciseThisDungeon.Weapons.Input
 
             _fireAction.action.Enable();
 
-            _fireAction.action.started += OnFireStarted;
-            _fireAction.action.canceled += OnFireCanceled;
+            _fireAction.action.started += HandleFireStarted;
+            _fireAction.action.canceled += HandleFireCanceled;
         }
 
         private void OnDisable()
@@ -28,19 +28,19 @@ namespace ExorciseThisDungeon.Weapons.Input
 
             _fireAction.action.Disable();
 
-            _fireAction.action.started -= OnFireStarted;
-            _fireAction.action.canceled -= OnFireCanceled;
+            _fireAction.action.started -= HandleFireStarted;
+            _fireAction.action.canceled -= HandleFireCanceled;
 
             IsFireHeld = false;
         }
 
-        private void OnFireStarted(InputAction.CallbackContext context)
+        private void HandleFireStarted(InputAction.CallbackContext context)
         {
             IsFireHeld = true;
             FirePressed?.Invoke();
         }
 
-        private void OnFireCanceled(InputAction.CallbackContext context)
+        private void HandleFireCanceled(InputAction.CallbackContext context)
         {
             IsFireHeld = false;
         }
