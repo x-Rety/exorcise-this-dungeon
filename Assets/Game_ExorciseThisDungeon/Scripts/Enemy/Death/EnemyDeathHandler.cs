@@ -4,21 +4,19 @@ using UnityEngine;
 
 namespace ExorciseThisDungeon.Enemy.Death
 {
-    [RequireComponent(typeof(Health), typeof(FollowPlayer))]
+    [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(CapsuleCollider), typeof(Rigidbody))]
     public class EnemyDeathHandler : MonoBehaviour
     {
         [SerializeField] private MeshRenderer _mesh;
 
         private Health _health;
-        private FollowPlayer _ai;
         private CapsuleCollider _col;
         private Rigidbody _rb;
 
         private void Awake()
         {
             _health = GetComponent<Health>();
-            _ai = GetComponent<FollowPlayer>();
             _col = GetComponent<CapsuleCollider>();
             _rb = GetComponent<Rigidbody>();
         }
@@ -35,7 +33,6 @@ namespace ExorciseThisDungeon.Enemy.Death
 
         private void HandleDeath()
         {
-            _ai.enabled = false;
             _col.enabled = false;
             _rb.isKinematic = true;
             _mesh.enabled = false;
