@@ -1,29 +1,33 @@
 using UnityEngine;
 using UnityEngine.AI;
+using ExorciseThisDungeon.Common.Damage;
 
 namespace ExorciseThisDungeon.Enemy.AI
 {
     [RequireComponent(typeof(NavMeshAgent))]
+    [RequireComponent(typeof(Health))]
     public class FollowPlayer : MonoBehaviour
     {
         [SerializeField] private Transform _target;
         private NavMeshAgent _agent;
+        private Health _health;
 
         private void Awake()
         {
             _agent = GetComponent<NavMeshAgent>();
+            _health = GetComponent<Health>();
         }
 
         private void OnEnable()
         {
-            if (_agent != null)
                 _agent.enabled = true;
+                _health.Died += OnDeath;
         }
 
         private void OnDisable()
         {
-            if (_agent != null)
                 _agent.enabled = false;
+                _health.Died -= OnDeath;
         }
 
         private void Update()
@@ -31,6 +35,11 @@ namespace ExorciseThisDungeon.Enemy.AI
             if (_target == null) return;
 
             _agent.SetDestination(_target.position);
+        }
+
+        private void OnDeath()
+        {
+            enabled = false;;
         }
     }
 }
