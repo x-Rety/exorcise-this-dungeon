@@ -24,7 +24,7 @@ namespace ExorciseThisDungeon.Common.Damage
                 HealthChanged?.Invoke(Hp);
 
                 if (_currentHp <= 0f)
-                    OnDied();
+                    Die();
             }
         }
 
@@ -40,7 +40,7 @@ namespace ExorciseThisDungeon.Common.Damage
             Hp -= amount;
         }
 
-        private void OnDied()
+        private void Die()
         {
             if (IsDead) return;
 
