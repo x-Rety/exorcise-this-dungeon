@@ -683,11 +683,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &864088068 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8984550566700339260, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-  m_PrefabInstance: {fileID: 3729001356050621044}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1143280006
 GameObject:
   m_ObjectHideFlags: 0
@@ -1385,22 +1380,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8172387877890758750, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8172387877890758750, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.375
-      objectReference: {fileID: 0}
-    - target: {fileID: 8172387877890758750, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8818499616213104998, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a67541ae08ae9a14f9b48fbfd14c547b, type: 2}
     - target: {fileID: 8984550566700339260, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1408,44 +1387,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8984550566700339260, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5349515561934430921}
-    - targetCorrespondingSourceObject: {fileID: 8984550566700339260, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5349515561934430911}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
 --- !u!4 &5349515561934430901 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5895723500759929413, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
   m_PrefabInstance: {fileID: 3729001356050621044}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5349515561934430911
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 864088068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b510d273f3f0f24db6d0df3090382dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ExorciseThisDungeon.Player::ExorciseThisDungeon.Player.Death.PlayerDeathHandler
---- !u!114 &5349515561934430921
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 864088068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5b8b564446160a4fb01df8374e85d99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ExorciseThisDungeon.Common::ExorciseThisDungeon.Common.Damage.Health
-  _maxHp: 1
 --- !u!1001 &6784258258949391756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1460,7 +1408,7 @@ PrefabInstance:
       objectReference: {fileID: 746758320}
     - target: {fileID: 1377300993894535095, guid: 1f30c1bbe5770b346aafc50a1e790ba7, type: 3}
       propertyPath: m_VersionIndex
-      value: 6365
+      value: 6371
       objectReference: {fileID: 0}
     - target: {fileID: 4371313342710093277, guid: 1f30c1bbe5770b346aafc50a1e790ba7, type: 3}
       propertyPath: m_Name
