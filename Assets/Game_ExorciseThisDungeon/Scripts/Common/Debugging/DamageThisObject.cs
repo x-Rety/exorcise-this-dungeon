@@ -1,7 +1,6 @@
-using ExorciseThisDungeon.Common.Damage;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Common.Debugging
+namespace ExorciseThisDungeon.Common
 {
     public class DamageThisObject : MonoBehaviour
     {

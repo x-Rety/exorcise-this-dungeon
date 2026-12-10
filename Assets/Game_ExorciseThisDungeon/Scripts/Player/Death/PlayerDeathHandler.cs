@@ -1,9 +1,9 @@
-using ExorciseThisDungeon.Weapons.Input;
+using ExorciseThisDungeon.Common;
+using ExorciseThisDungeon.Weapons;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using ExorciseThisDungeon.Common.Damage;
 
-namespace ExorciseThisDungeon.Player.Death
+namespace ExorciseThisDungeon.Player
 {
     [RequireComponent(typeof(Health))]
     public class PlayerDeathHandler : MonoBehaviour

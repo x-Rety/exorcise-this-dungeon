@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace ExorciseThisDungeon.Weapons.Input
+namespace ExorciseThisDungeon.Weapons
 {
     public class WeaponInput : MonoBehaviour
     {

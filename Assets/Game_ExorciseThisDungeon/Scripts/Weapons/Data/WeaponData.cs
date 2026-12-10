@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Weapons.Data
+namespace ExorciseThisDungeon.Weapons
 {
     [CreateAssetMenu(fileName = "Weapon_New", menuName = "Game Data/Weapon data", order = 0)]
     public class WeaponData : ScriptableObject

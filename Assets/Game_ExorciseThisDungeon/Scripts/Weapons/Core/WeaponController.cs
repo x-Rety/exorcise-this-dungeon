@@ -1,8 +1,6 @@
-using ExorciseThisDungeon.Weapons.Data;
-using ExorciseThisDungeon.Weapons.Input;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Weapons.Core
+namespace ExorciseThisDungeon.Weapons
 {
     public delegate void ShotHandler(in ShotResult result);
 

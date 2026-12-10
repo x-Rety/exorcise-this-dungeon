@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Common.Damage
+namespace ExorciseThisDungeon.Common
 {
     public class Health : MonoBehaviour, IDamageable
     {
