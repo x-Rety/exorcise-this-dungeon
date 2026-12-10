@@ -1,8 +1,7 @@
-using ExorciseThisDungeon.Common.Damage;
-using ExorciseThisDungeon.Enemy.AI;
+using ExorciseThisDungeon.Common;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Enemy.Death
+namespace ExorciseThisDungeon.Enemy
 {
     [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(CapsuleCollider), typeof(Rigidbody))]

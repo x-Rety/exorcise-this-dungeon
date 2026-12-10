@@ -1,7 +1,6 @@
-using ExorciseThisDungeon.Weapons.Data;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Weapons.Core
+namespace ExorciseThisDungeon.Weapons
 {
     public interface IShooter
     {

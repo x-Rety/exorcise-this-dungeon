@@ -1,8 +1,8 @@
-using ExorciseThisDungeon.Common.Damage;
+using ExorciseThisDungeon.Common;
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace ExorciseThisDungeon.Enemy.AI
+namespace ExorciseThisDungeon.Enemy
 {
     [RequireComponent(typeof(NavMeshAgent))]
     [RequireComponent(typeof(Health))]

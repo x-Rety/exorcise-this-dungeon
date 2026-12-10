@@ -1,8 +1,7 @@
-using ExorciseThisDungeon.Common.Damage;
-using ExorciseThisDungeon.Weapons.Data;
+using ExorciseThisDungeon.Common;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Weapons.Core
+namespace ExorciseThisDungeon.Weapons
 {
     public class HitscanShooter : MonoBehaviour, IShooter
     {

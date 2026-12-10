@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Weapons.Data
+namespace ExorciseThisDungeon.Weapons
 {
     public readonly struct ShotResult
     {

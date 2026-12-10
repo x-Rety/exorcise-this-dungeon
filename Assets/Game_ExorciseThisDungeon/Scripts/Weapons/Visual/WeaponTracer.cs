@@ -1,8 +1,6 @@
-using ExorciseThisDungeon.Weapons.Core;
-using ExorciseThisDungeon.Weapons.Data;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Weapons.Visual
+namespace ExorciseThisDungeon.Weapons
 {
     public class WeaponTracer : MonoBehaviour
     {
