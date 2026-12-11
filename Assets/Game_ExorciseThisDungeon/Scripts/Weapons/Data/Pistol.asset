@@ -17,4 +17,5 @@ MonoBehaviour:
   _fireRate: 0
   _isAutomatic: 0
   _maxDistance: 100
-  _showTracer: 1
+  _isShowTracer: 1
+  _shooterType: {fileID: 11400000, guid: f0f8b2462d2e7ff4e88040aaff2801b7, type: 2}

@@ -15,12 +15,23 @@ namespace ExorciseThisDungeon.Weapons
         [SerializeField] private float _maxDistance = 100f;
         [SerializeField] private bool _isShowTracer = true;
 
+        [Header("Shoot Type")]
+        [SerializeField] private ShooterType _shooterType;
+
         public string DisplayName => _weaponName;
         public float Damage => _damage;
         public float FireRate => _fireRate;
         public bool IsAutomatic => _isAutomatic;
         public float MaxDistance => _maxDistance;
         public bool IsShowTracer => _isShowTracer;
+
+        public IShooter CreateShooter()
+        {
+            if (_shooterType == null)
+                return null;
+                
+            return _shooterType.CreateShooter(this);
+        }
 
         private void OnValidate()
         {

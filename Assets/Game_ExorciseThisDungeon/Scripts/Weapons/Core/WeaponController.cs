@@ -13,16 +13,16 @@ namespace ExorciseThisDungeon.Weapons
         [SerializeField] private WeaponInput _input;
         [SerializeField] private Transform muzzle;
 
-        [SerializeField] private LayerMask _hitLayers = Physics.DefaultRaycastLayers;
-
         private IShooter _shooter;
+
         private float _nextFireTime;
         private float _fireRate;
         private bool _isAutomatic;
 
         private void Awake()
         {
-            _shooter = new HitscanShooter();
+            _shooter = _weaponData.CreateShooter();
+
             _fireRate = _weaponData.FireRate;
             _isAutomatic = _weaponData.IsAutomatic;
 
@@ -69,13 +69,19 @@ namespace ExorciseThisDungeon.Weapons
             Vector3 origin = muzzle.position;
             Vector3 direction = muzzle.forward;
 
-            ShotResult result = _shooter.Shoot(origin, direction, _hitLayers, _weaponData);
+            ShotResult result = _shooter.Shoot(origin, direction);
             Fired?.Invoke(in result);
         }
 
 #if UNITY_EDITOR
         private bool IsValidReferences()
         {
+            if (_shooter == null)
+            {
+                Debug.LogError("WeaponData not attach Weapon Type", this);
+                return false;
+            }
+
             if (_weaponData == null)
             {
                 Debug.LogError("No Data ref", this);

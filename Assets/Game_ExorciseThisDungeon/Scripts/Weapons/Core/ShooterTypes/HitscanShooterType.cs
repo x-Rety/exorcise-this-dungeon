@@ -3,27 +3,49 @@ using UnityEngine;
 
 namespace ExorciseThisDungeon.Weapons
 {
+    // ScriptableObject Weapon shot type Asset
+    [CreateAssetMenu(fileName = "Hitscan_Type", menuName = "Game Data/Shooter Type/Hitscan")]
+    public class HitscanShooterType : ShooterType
+    {
+        [SerializeField] private LayerMask _hitLayers = Physics.DefaultRaycastLayers;
+
+        public override IShooter CreateShooter(WeaponData data)
+        {
+            return new HitscanShooter(_hitLayers, data);
+        }
+    }
+
+    // Shot type Logic
     public class HitscanShooter : IShooter
     {
         private const float _maxDistance = 100f;
+        private LayerMask _hitLayers;
 
-        public ShotResult Shoot(Vector3 origin, Vector3 direction, LayerMask hitLayers, WeaponData data)
+        private readonly WeaponData _data;
+
+        public HitscanShooter(LayerMask hitLayers, WeaponData data)
         {
-            ShotResult result = CreateShotResult(origin, direction, data);
+            _hitLayers = hitLayers;
+            _data = data;
+        }
+
+        public ShotResult Shoot(Vector3 origin, Vector3 direction)
+        {
+            ShotResult result = CreateShotResult(origin, direction, _data);
 
             if (Physics.Raycast(
                 origin,
                 direction,
                 out RaycastHit hit,
                 _maxDistance,
-                hitLayers,
+                _hitLayers,
                 QueryTriggerInteraction.Ignore))
             {
                 result = CreateHitShotResult(in result, hit.point, hit.collider, hit.normal);
 
                 if (hit.collider.TryGetComponent(out IDamageable damageable))
                 {
-                    damageable.TakeDamage(data.Damage);
+                    damageable.TakeDamage(_data.Damage);
                 }
             }
 
