@@ -11,8 +11,9 @@ namespace ExorciseThisDungeon.Weapons
         [Header("References")]
         [SerializeField] private WeaponData _weaponData;
         [SerializeField] private WeaponInput _input;
-        [SerializeField] private MonoBehaviour _shooterComponent;
         [SerializeField] private Transform muzzle;
+
+        [SerializeField] private LayerMask _hitLayers = Physics.DefaultRaycastLayers;
 
         private IShooter _shooter;
         private float _nextFireTime;
@@ -21,7 +22,7 @@ namespace ExorciseThisDungeon.Weapons
 
         private void Awake()
         {
-            _shooter = _shooterComponent as IShooter;
+            _shooter = new HitscanShooter();
             _fireRate = _weaponData.FireRate;
             _isAutomatic = _weaponData.IsAutomatic;
 
@@ -68,19 +69,13 @@ namespace ExorciseThisDungeon.Weapons
             Vector3 origin = muzzle.position;
             Vector3 direction = muzzle.forward;
 
-            ShotResult result = _shooter.Shoot(origin, direction, _weaponData);
+            ShotResult result = _shooter.Shoot(origin, direction, _hitLayers, _weaponData);
             Fired?.Invoke(in result);
         }
 
 #if UNITY_EDITOR
         private bool IsValidReferences()
         {
-            if (_shooterComponent == null || _shooter == null)
-            {
-                Debug.LogError("No Shooter ref", this);
-                return false;
-            }
-
             if (_weaponData == null)
             {
                 Debug.LogError("No Data ref", this);
@@ -101,15 +96,6 @@ namespace ExorciseThisDungeon.Weapons
 
             return true;
 
-        }
-
-        private void OnValidate()
-        {
-            if (_shooterComponent != null && _shooterComponent is not IShooter)
-            {
-                Debug.LogError($"{_shooterComponent} not realizing IShooter!", this);
-                _shooterComponent = null;
-            }
         }
 #endif
     }

@@ -3,13 +3,11 @@ using UnityEngine;
 
 namespace ExorciseThisDungeon.Weapons
 {
-    public class HitscanShooter : MonoBehaviour, IShooter
+    public class HitscanShooter : IShooter
     {
         private const float _maxDistance = 100f;
 
-        [SerializeField] private LayerMask _hitLayers = Physics.DefaultRaycastLayers;
-
-        public ShotResult Shoot(Vector3 origin, Vector3 direction, WeaponData data)
+        public ShotResult Shoot(Vector3 origin, Vector3 direction, LayerMask hitLayers, WeaponData data)
         {
             ShotResult result = CreateShotResult(origin, direction, data);
 
@@ -18,7 +16,7 @@ namespace ExorciseThisDungeon.Weapons
                 direction,
                 out RaycastHit hit,
                 _maxDistance,
-                _hitLayers,
+                hitLayers,
                 QueryTriggerInteraction.Ignore))
             {
                 result = CreateHitShotResult(in result, hit.point, hit.collider, hit.normal);
