@@ -642,7 +642,6 @@ GameObject:
   - component: {fileID: 2441605295396049207}
   - component: {fileID: 5607669342760330161}
   - component: {fileID: 5393735056541603825}
-  - component: {fileID: 4015967634860533348}
   - component: {fileID: 5241021183243618886}
   - component: {fileID: 1509349243458743583}
   - component: {fileID: 573364664826339599}
@@ -875,21 +874,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Weapon::WeaponInput
   _fireAction: {fileID: 7559750802758589116, guid: 4419d82f33d36e848b3ed5af4c8da37e, type: 3}
---- !u!114 &4015967634860533348
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8984550566700339260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db95592f72de16c4ab346a22df148336, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Weapon::HitscanShooter
-  _hitLayers:
-    serializedVersion: 2
-    m_Bits: 321
 --- !u!114 &5241021183243618886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -904,8 +888,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Weapon::WeaponController
   _weaponData: {fileID: 11400000, guid: 3a1845c14b9b34946be44d5360b1af7a, type: 2}
   _input: {fileID: 5393735056541603825}
-  _shooterComponent: {fileID: 4015967634860533348}
   muzzle: {fileID: 8844809997045515996}
+  _hitLayers:
+    serializedVersion: 2
+    m_Bits: 499
 --- !u!114 &1509349243458743583
 MonoBehaviour:
   m_ObjectHideFlags: 0

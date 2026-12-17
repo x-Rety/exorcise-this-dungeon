@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using ExorciseThisDungeon.Common;
 using UnityEngine;
 
@@ -7,8 +8,9 @@ namespace ExorciseThisDungeon.Enemy
     [RequireComponent(typeof(CapsuleCollider), typeof(Rigidbody))]
     public class EnemyDeathHandler : MonoBehaviour
     {
-        [SerializeField] private MeshRenderer _mesh;
+        private readonly List<IDeathable> _deadables = new();
 
+        [SerializeField] private MeshRenderer _mesh;
         private Health _health;
         private CapsuleCollider _col;
         private Rigidbody _rb;
@@ -18,6 +20,8 @@ namespace ExorciseThisDungeon.Enemy
             _health = GetComponent<Health>();
             _col = GetComponent<CapsuleCollider>();
             _rb = GetComponent<Rigidbody>();
+
+            GetComponents(_deadables);
         }
 
         private void OnEnable()
@@ -34,8 +38,15 @@ namespace ExorciseThisDungeon.Enemy
         {
             _col.enabled = false;
             _rb.isKinematic = true;
-            _mesh.enabled = false;
+            //_mesh.enabled = false;
+            DispatchDeath();
             enabled = false;
+        }
+
+        private void DispatchDeath()
+        {
+            for (int i = 0; i < _deadables.Count; i++)
+                _deadables[i].HandleDeath();
         }
 
 #if UNITY_EDITOR
