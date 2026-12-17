@@ -9,20 +9,29 @@ namespace ExorciseThisDungeon.Enemy
         [SerializeField] private string _attackName = "New";
 
         [Header("Hit")]
-        [SerializeField, Min(0f)] private float _damage = 1f;
+        [SerializeField, Min(0f)] private float _attackDamage = 1f;
         [SerializeField, Min(0f)] private float _attackRange = 2f;
+        [SerializeField, Min(0f)] private float _hitRadius = 0.8f;
 
         [Header("Timing")]
-        [SerializeField, Min(0f)] private float _windUpTime = 1f;
-        [SerializeField, Min(0f)] private float _hitRecoveryTime = 1f;
-        [SerializeField, Min(0f)] private float _cooldown = 1f;
+        [SerializeField, Min(0f)] private float _windupDuration = 1f;
+        [SerializeField, Min(0f)] private float _RecoveryDuration = 1f;
+        [SerializeField, Min(0f)] private float _attackCooldown = 1f;
+
+        [Header("Additional")]
+        [SerializeField] private LayerMask _targetLayer;
 
 
         public string DisplayName => _attackName;
-        public float Damage => _damage;
+
+        public float AttackDamage => _attackDamage;
         public float AttackRange => _attackRange;
-        public float WindUpTime => _windUpTime;
-        public float HitRecoveryTime => _hitRecoveryTime;
-        public float Cooldown => _cooldown;
+        public float HitRadius => _hitRadius;
+
+        public float WindupDuration => _windupDuration;
+        public float RecoveryDuration => _RecoveryDuration;
+        public float AttackCooldown => _attackCooldown;
+
+        public LayerMask TargetLayer => _targetLayer;
     }
 }

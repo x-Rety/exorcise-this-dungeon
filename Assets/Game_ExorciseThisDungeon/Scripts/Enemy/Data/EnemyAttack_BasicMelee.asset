@@ -10,11 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 693f56b33e2fd114a8580b5e011f857e, type: 3}
-  m_Name: EnemyAttack_New
+  m_Name: EnemyAttack_BasicMelee
   m_EditorClassIdentifier: ExorciseThisDungeon.Enemy::ExorciseThisDungeon.Enemy.EnemyAttackData
-  _attackName: New
-  _damage: 1
+  _attackName: BasicMelee
+  _attackDamage: 1
   _attackRange: 2
-  _windUpTime: 1
-  _hitRecoveryTime: 1
-  _cooldown: 1
+  _hitRadius: 0.8
+  _windupDuration: 0.3
+  _RecoveryDuration: 0
+  _attackCooldown: 1
+  _targetLayer:
+    serializedVersion: 2
+    m_Bits: 128
