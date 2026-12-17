@@ -532,7 +532,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5b8b564446160a4fb01df8374e85d99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ExorciseThisDungeon.Common::ExorciseThisDungeon.Common.Health
-  _maxHp: 1
+  _maxHp: 2
 --- !u!195 &714907932
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -546,7 +546,7 @@ NavMeshAgent:
   m_Speed: 3.5
   m_Acceleration: 12
   avoidancePriority: 50
-  m_AngularSpeed: 360
+  m_AngularSpeed: 720
   m_StoppingDistance: 1.5
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 0
@@ -617,8 +617,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76e91d297b64c0d4da1aaab44015073b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ExorciseThisDungeon.Enemy::ExorciseThisDungeon.Enemy.CombatController
-  _attackData: {fileID: 11400000, guid: 5e39146104b7b0d458fe32a35096435d, type: 2}
+  <AttackData>k__BackingField: {fileID: 11400000, guid: 79d4f7337dfdc524ca4ac2f4198892d5, type: 2}
   <Target>k__BackingField: {fileID: 5349515561934430901}
+  _showAttackGizmo: 1
 --- !u!114 &714907936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1632,6 +1633,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2073930618510822097, guid: 32aa420234539f04bad6def66e570d1b, type: 3}
+      propertyPath: _maxHp
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2221971408430605972, guid: 32aa420234539f04bad6def66e570d1b, type: 3}
       propertyPath: _target
       value: 
@@ -1643,6 +1648,10 @@ PrefabInstance:
     - target: {fileID: 5410480019317707638, guid: 32aa420234539f04bad6def66e570d1b, type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5410480019317707638, guid: 32aa420234539f04bad6def66e570d1b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5937929991614134772, guid: 32aa420234539f04bad6def66e570d1b, type: 3}
       propertyPath: m_AutoBraking
@@ -1701,6 +1710,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3852848911596753966, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 375
+      objectReference: {fileID: 0}
     - target: {fileID: 4015967634860533348, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1751,6 +1764,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5895723500759929413, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6358398788440565371, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
+      propertyPath: canPush
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6358398788440565371, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6358398788440565371, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
+      propertyPath: pushLayers.m_Bits
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8984550566700339260, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
