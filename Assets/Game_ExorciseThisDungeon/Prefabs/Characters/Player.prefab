@@ -645,6 +645,7 @@ GameObject:
   - component: {fileID: 1509349243458743583}
   - component: {fileID: 573364664826339599}
   - component: {fileID: 8795770911525133946}
+  - component: {fileID: 6992005235350296590}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -908,3 +909,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b510d273f3f0f24db6d0df3090382dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ExorciseThisDungeon.Player::ExorciseThisDungeon.Player.Death.PlayerDeathHandler
+--- !u!114 &6992005235350296590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8984550566700339260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 321a58766fc69d24ebb0d4dbe3b1a4d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ExorciseThisDungeon.Player::ExorciseThisDungeon.Player.PlayerDeathCondition
