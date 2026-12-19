@@ -121,5 +121,19 @@ namespace ExorciseThisDungeon.Enemy
         {
             _ctx.Dispose();
         }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (Target == null)
+            {
+                var player = GameObject.FindWithTag("Player");
+                if (player != null)
+                {
+                    Target = player.transform;
+                }
+            }
+        }
+#endif
     }
 }
