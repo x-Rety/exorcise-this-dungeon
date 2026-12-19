@@ -3,7 +3,8 @@
     "rootNamespace": "ExorciseThisDungeon.Common.Debugging",
     "references": [
         "GUID:e445fb82c7b387d48bdecf545f8edf7e",
-        "GUID:603c4cd99f566d64a97e62c2e7ac78ac"
+        "GUID:603c4cd99f566d64a97e62c2e7ac78ac",
+        "GUID:511c06f85062ff54ca3a78aeb9fdf936"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

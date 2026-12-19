@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: ExorciseThisDungeon.Weapons::ExorciseThisDungeon.Weapons.HitscanShooterType
   _hitLayers:
     serializedVersion: 2
-    m_Bits: 321
+    m_Bits: 832

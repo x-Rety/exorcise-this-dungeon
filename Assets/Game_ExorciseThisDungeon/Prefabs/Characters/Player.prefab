@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 562149689567053054}
   - component: {fileID: 2725934638279123649}
   - component: {fileID: 967599794377127365}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: PlayerFollowCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 7205808222342813898}
   - component: {fileID: 8818499616213104998}
   - component: {fileID: 5893682034366562606}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -243,7 +243,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8844809997045515996}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: PlayerCameraRoot
   m_TagString: CinemachineTarget
   m_Icon: {fileID: 0}
@@ -274,7 +274,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2584791614288543187}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Pools
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -310,7 +310,7 @@ GameObject:
   - component: {fileID: 6631608895212975888}
   - component: {fileID: 9042624408284653976}
   - component: {fileID: 5812401164046562530}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -371,7 +371,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 887
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -477,7 +477,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5055662915106734737}
   - component: {fileID: 787717589660030862}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: WeaponTracer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -524,7 +524,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1416051197600932963}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: PlayerCapsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -559,7 +559,7 @@ GameObject:
   - component: {fileID: 3267419432434240541}
   - component: {fileID: 5278626188101167061}
   - component: {fileID: 1714105071153499387}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: UI_EventSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -638,7 +638,6 @@ GameObject:
   - component: {fileID: 5895723500759929413}
   - component: {fileID: 8958128470436421991}
   - component: {fileID: 7721972565329979384}
-  - component: {fileID: 6358398788440565371}
   - component: {fileID: 2441605295396049207}
   - component: {fileID: 5607669342760330161}
   - component: {fileID: 5393735056541603825}
@@ -723,27 +722,10 @@ MonoBehaviour:
   GroundedRadius: 0.5
   GroundLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 832
   CinemachineCameraTarget: {fileID: 4804685857995136404}
   TopClamp: 89
   BottomClamp: -89
---- !u!114 &6358398788440565371
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8984550566700339260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 909d917d73a63f940ac158d02e936645, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pushLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  canPush: 1
-  strength: 1.1
 --- !u!114 &2441605295396049207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -889,9 +871,6 @@ MonoBehaviour:
   _weaponData: {fileID: 11400000, guid: 3a1845c14b9b34946be44d5360b1af7a, type: 2}
   _input: {fileID: 5393735056541603825}
   muzzle: {fileID: 8844809997045515996}
-  _hitLayers:
-    serializedVersion: 2
-    m_Bits: 499
 --- !u!114 &1509349243458743583
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -51,7 +51,7 @@ namespace ExorciseThisDungeon.Common.Debugging
 
         private void WeaponLog(in ShotResult info, string name)
         {
-            if (!ShowWeaponLog) return;
+            if (!ShowWeaponLog || !info.HitCollider.CompareTag("Enemy")) return;
             LogMessage($"<color=#00FFFF>[{name}]</color> <color=yellow>Hit:</color> <color=#00FFFF>[{info.HitCollider.name}]</color>, <color=yellow>Damage:</color> <color=#00FFFF>[{info.Data.Damage}]</color>");
         }
 
