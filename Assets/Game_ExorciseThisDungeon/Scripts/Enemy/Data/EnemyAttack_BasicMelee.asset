@@ -16,9 +16,9 @@ MonoBehaviour:
   _attackDamage: 1
   _attackRange: 2
   _hitRadius: 0.8
-  _windupDuration: 0.3
+  _windupDuration: 1
   _RecoveryDuration: 0
-  _attackCooldown: 1
+  _attackCooldown: 0.5
   _targetLayer:
     serializedVersion: 2
     m_Bits: 128
