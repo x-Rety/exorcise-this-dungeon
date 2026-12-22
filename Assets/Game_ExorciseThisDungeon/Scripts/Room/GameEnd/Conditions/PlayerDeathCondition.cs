@@ -2,7 +2,7 @@ using System;
 using ExorciseThisDungeon.Common;
 using UnityEngine;
 
-namespace ExorciseThisDungeon.Player
+namespace ExorciseThisDungeon.Room
 {
     public class PlayerDeathCondition : MonoBehaviour, IRestartCondition
     {

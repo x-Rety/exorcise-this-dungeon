@@ -44,9 +44,6 @@ namespace ExorciseThisDungeon.Player
 
             _playerInput.enabled = false;
             _weaponInput.enabled = false;
-
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
         }
 
         private bool TryAssignRefs()
