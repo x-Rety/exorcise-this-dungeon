@@ -11,6 +11,8 @@ namespace ExorciseThisDungeon.Common
         [SerializeField] private float _maxHp = 1f;
         private float _currentHp;
 
+        private bool _isComponentActive;
+
         public bool IsDead { get; private set; } = false;
         public float Hp
         {
@@ -33,16 +35,19 @@ namespace ExorciseThisDungeon.Common
             _currentHp = _maxHp;
         }
 
+        private void OnEnable() => _isComponentActive = true;
+        private void OnDisable() => _isComponentActive = false;
+
         public void TakeDamage(float amount)
         {
-            if (IsDead) return;
+            if (IsDead || !_isComponentActive) return;
 
             Hp -= amount;
         }
 
         private void Die()
         {
-            if (IsDead) return;
+            if (IsDead || !_isComponentActive) return;
 
             Died?.Invoke();
             IsDead = true;
