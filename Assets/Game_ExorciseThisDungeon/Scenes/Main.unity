@@ -2033,7 +2033,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1624445040
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2597,22 +2597,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3852848911596753966, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      propertyPath: m_CullingMask.m_Bits
-      value: 887
-      objectReference: {fileID: 0}
-    - target: {fileID: 5393735056541603825, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      propertyPath: _fireAction
-      value: 
-      objectReference: {fileID: 212535926413297075, guid: 0b95b9d2f0033c74fb8f7d3e2db36787, type: 3}
-    - target: {fileID: 5607669342760330161, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      propertyPath: m_Actions
-      value: 
-      objectReference: {fileID: -944628639613478452, guid: 0b95b9d2f0033c74fb8f7d3e2db36787, type: 3}
-    - target: {fileID: 5607669342760330161, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
-      propertyPath: m_DefaultControlScheme
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 5895723500759929413, guid: 5628b79cdd8b9b548ae705bb3d3e97cc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3
