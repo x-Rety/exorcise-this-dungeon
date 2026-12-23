@@ -1,27 +1,32 @@
 using System;
 using ExorciseThisDungeon.Common;
-using ExorciseThisDungeon.Enemy;
 using ExorciseThisDungeon.Player;
 using UnityEngine;
 
 namespace ExorciseThisDungeon.Room
 {
+    [RequireComponent(typeof(DoorController))]
     public class RoomController : MonoBehaviour
     {
+        public event Action<RoomController> RoomStarted;
         public event Action RoomCleared;
 
-        [SerializeField] private Transform _door;
+        private RoomChangeDetector _detector;
+
         [SerializeField] private Transform _enemiesContainer;
-
         private Health[] _enemies;
-
         private int _aliveEnemies;
 
+        private DoorController _door;
+        private bool _isAlreadyTrigger;
+
+        private bool _isRoomAlreadyStarted;
         private bool _isRoomCleared;
-        private bool _isTriggerActivated;
 
         private void Awake()
         {
+            _detector = FindAnyObjectByType<RoomChangeDetector>();
+            _door = GetComponent<DoorController>();
             _enemies = _enemiesContainer.GetComponentsInChildren<Health>(true);
 
             foreach (var enemy in _enemies)
@@ -32,20 +37,46 @@ namespace ExorciseThisDungeon.Room
             }
         }
 
-        private void OnTriggerStay(Collider other)
+        private void OnEnable()
         {
-            if (_isTriggerActivated || _isRoomCleared) return;
-            if (!other.TryGetComponent<PlayerDeathHandler>(out _)) return;
+            if (_detector == null) return;
+            _detector.RoomChanged += CloseRoom;
+        }
 
-            _isTriggerActivated = true;
+        private void OnDisable()
+        {
+            if (_detector == null) return;
+            _detector.RoomChanged -= CloseRoom;
+        }
 
+        private void CloseRoom()
+        {
+            if (_isRoomAlreadyStarted == false) return;
+            _door.CloseDoor();
+        }
+
+        private void OnTriggerStay(Collider player)
+        {
+            if (_isAlreadyTrigger || !player.TryGetComponent<PlayerDeathHandler>(out _)) return;
+
+            _isAlreadyTrigger = true;
+            RoomStarted?.Invoke(this);
+
+            if (_isRoomAlreadyStarted) return;
+
+            _isRoomAlreadyStarted = true;
+
+            ActivateRoomEnemies();
+        }
+
+        private void ActivateRoomEnemies()
+        {
             foreach (var enemy in _enemies)
             {
-                if (enemy != null && enemy.gameObject != null)
-                {
-                    enemy.gameObject.SetActive(true);
-                    _aliveEnemies++;
-                }
+                if (enemy == null || enemy.gameObject == null) continue;
+
+                enemy.gameObject.SetActive(true);
+                _aliveEnemies++;
             }
         }
 
@@ -59,15 +90,9 @@ namespace ExorciseThisDungeon.Room
             {
                 _isRoomCleared = true;
                 _aliveEnemies = 0;
-                OpenDoor();
                 RoomCleared?.Invoke();
+                _door.OpenDoor();
             }
-        }
-
-        private void OpenDoor()
-        {
-            float speed = 1f;
-            _door.Translate(speed * Time.deltaTime * Vector3.up);
         }
 
         private void OnDestroy()
