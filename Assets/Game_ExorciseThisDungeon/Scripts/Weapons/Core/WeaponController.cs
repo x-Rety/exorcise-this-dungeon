@@ -26,11 +26,13 @@ namespace ExorciseThisDungeon.Weapons
             _fireRate = _weaponData.FireRate;
             _isAutomatic = _weaponData.IsAutomatic;
 
+#if UNITY_EDITOR
             if (IsValidReferences() == false)
             {
                 this.enabled = false;
                 return;
             }
+#endif
         }
 
         private void OnEnable()
