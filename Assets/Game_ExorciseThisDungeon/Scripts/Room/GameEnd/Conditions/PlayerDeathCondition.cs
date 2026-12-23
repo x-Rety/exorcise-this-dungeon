@@ -1,5 +1,6 @@
 using System;
 using ExorciseThisDungeon.Common;
+using ExorciseThisDungeon.Player;
 using UnityEngine;
 
 namespace ExorciseThisDungeon.Room
@@ -13,14 +14,14 @@ namespace ExorciseThisDungeon.Room
 
         private void OnEnable()
         {
-            if (TryGetComponent<Health>(out var health))
-                health.Died += HandleCondition;
+            if (TryGetComponent<PlayerDeathHandler>(out var player))
+                player.PlayerDied += HandleCondition;
         }
 
         private void OnDisable()
         {
-            if (TryGetComponent<Health>(out var health))
-                health.Died -= HandleCondition;
+            if (TryGetComponent<PlayerDeathHandler>(out var player))
+                player.PlayerDied -= HandleCondition;
         }
 
         private void HandleCondition()

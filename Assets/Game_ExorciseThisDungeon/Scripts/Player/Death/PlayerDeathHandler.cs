@@ -1,3 +1,4 @@
+using System;
 using ExorciseThisDungeon.Common;
 using ExorciseThisDungeon.Weapons;
 using UnityEngine;
@@ -8,6 +9,8 @@ namespace ExorciseThisDungeon.Player
     [RequireComponent(typeof(Health))]
     public class PlayerDeathHandler : MonoBehaviour
     {
+        public event Action PlayerDied;
+
         private Health _health;
 
         private PlayerInput _playerInput;
@@ -44,6 +47,8 @@ namespace ExorciseThisDungeon.Player
 
             _playerInput.enabled = false;
             _weaponInput.enabled = false;
+
+            PlayerDied?.Invoke();
         }
 
         private bool TryAssignRefs()
