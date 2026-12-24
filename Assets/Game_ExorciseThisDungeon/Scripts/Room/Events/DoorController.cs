@@ -8,11 +8,15 @@ namespace ExorciseThisDungeon.Room
 
         public void OpenDoor()
         {
+            if (_door == null) return;
+
             Debug.Log("Door opened");
         }
 
         public void CloseDoor()
         {
+            if (_door == null) return;
+
             Debug.Log("Door closed");
         }
     }

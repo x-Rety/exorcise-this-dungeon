@@ -25,6 +25,13 @@ namespace ExorciseThisDungeon.Room
 
         private void Awake()
         {
+            if (_enemiesContainer == null)
+            {
+                Debug.LogWarning("Enemy list is null", this);
+                enabled = false;
+                return;
+            }
+
             _detector = FindAnyObjectByType<RoomChangeDetector>();
             _door = GetComponent<DoorController>();
             _enemies = _enemiesContainer.GetComponentsInChildren<Health>(true);
@@ -32,7 +39,7 @@ namespace ExorciseThisDungeon.Room
             foreach (var enemy in _enemies)
             {
                 if (enemy == null) continue;
-                enemy.Died += EnemyDied;
+                enemy.Died += HandleEnemyDied;
                 enemy.gameObject.SetActive(false);
             }
         }
@@ -40,18 +47,22 @@ namespace ExorciseThisDungeon.Room
         private void OnEnable()
         {
             if (_detector == null) return;
-            _detector.RoomChanged += CloseRoom;
+
+            _detector.RoomChanged += HandleRoomChanged;
         }
 
         private void OnDisable()
         {
             if (_detector == null) return;
-            _detector.RoomChanged -= CloseRoom;
+
+            _detector.RoomChanged -= HandleRoomChanged;
         }
 
-        private void CloseRoom()
+        private void HandleRoomChanged()
         {
             if (_isRoomAlreadyStarted == false) return;
+
+
             _door.CloseDoor();
         }
 
@@ -71,6 +82,8 @@ namespace ExorciseThisDungeon.Room
 
         private void ActivateRoomEnemies()
         {
+            if (_enemies == null || _enemies.Length <= 0) return;
+
             foreach (var enemy in _enemies)
             {
                 if (enemy == null || enemy.gameObject == null) continue;
@@ -80,7 +93,7 @@ namespace ExorciseThisDungeon.Room
             }
         }
 
-        private void EnemyDied()
+        private void HandleEnemyDied()
         {
             if (_isRoomCleared) return;
 
@@ -97,11 +110,11 @@ namespace ExorciseThisDungeon.Room
 
         private void OnDestroy()
         {
-            if (_enemies is null || _enemies.Length <= 0) return;
+            if (_enemies == null || _enemies.Length <= 0) return;
 
             foreach (var enemy in _enemies)
                 if (enemy != null)
-                    enemy.Died -= EnemyDied;
+                    enemy.Died -= HandleEnemyDied;
         }
     }
 }

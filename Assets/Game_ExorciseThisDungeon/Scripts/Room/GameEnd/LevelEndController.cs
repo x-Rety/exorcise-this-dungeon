@@ -20,7 +20,8 @@ namespace ExorciseThisDungeon.Common
         {
             if (_winConditionSources == null || _winConditionSources.Length <= 0 || _loseConditionSources == null || _loseConditionSources.Length <= 0)
             {
-                Debug.LogWarning("Not set all conditions", this);
+                Debug.LogWarning("Not all conditions set", this);
+                enabled = false;
                 return;
             }
 
