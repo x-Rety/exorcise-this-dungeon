@@ -15,7 +15,7 @@ namespace ExorciseThisDungeon.Enemy
 
         [Header("Timing")]
         [SerializeField, Min(0f)] private float _windupDuration = 1f;
-        [SerializeField, Min(0f)] private float _RecoveryDuration = 1f;
+        [SerializeField, Min(0f)] private float _RecoveryDuration = 0f;
         [SerializeField, Min(0f)] private float _attackCooldown = 1f;
 
         [Header("Additional")]
