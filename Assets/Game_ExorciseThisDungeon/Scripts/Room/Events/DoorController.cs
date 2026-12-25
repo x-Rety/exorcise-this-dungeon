@@ -5,19 +5,36 @@ namespace ExorciseThisDungeon.Room
     public class DoorController : MonoBehaviour
     {
         [SerializeField] private Transform _door;
+        private Animator _animator;
+
+        private bool _isOpen = false;
+
+        private void Awake()
+        {
+            if (!_door.TryGetComponent<Animator>(out var animator))
+
+            {
+                Debug.LogError("Door animator is null", this);
+                return;
+            }
+
+            _animator = animator;
+        }
 
         public void OpenDoor()
         {
-            if (_door == null) return;
+            if (_animator == null) return;
 
-            Debug.Log("Door opened");
+            _isOpen = true;
+            _animator.SetBool("IsOpen", _isOpen);
         }
 
         public void CloseDoor()
         {
-            if (_door == null) return;
+            if (_animator == null) return;
 
-            Debug.Log("Door closed");
+            _isOpen = false;
+            _animator.SetBool("IsOpen", _isOpen);
         }
     }
 }
