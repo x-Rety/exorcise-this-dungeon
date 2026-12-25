@@ -3427,7 +3427,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8350297018291775548, guid: d1de599758bd8d446a2a044eb95e3c30, type: 3}
       propertyPath: m_Name
-      value: Enemy_FSM_2
+      value: Enemy_Basic_2
       objectReference: {fileID: 0}
     - target: {fileID: 8350297018291775548, guid: d1de599758bd8d446a2a044eb95e3c30, type: 3}
       propertyPath: m_IsActive
@@ -6711,7 +6711,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8350297018291775548, guid: d1de599758bd8d446a2a044eb95e3c30, type: 3}
       propertyPath: m_Name
-      value: Enemy_FSM_1
+      value: Enemy_Basic_1
       objectReference: {fileID: 0}
     - target: {fileID: 8350297018291775548, guid: d1de599758bd8d446a2a044eb95e3c30, type: 3}
       propertyPath: m_IsActive
@@ -9667,7 +9667,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8350297018291775548, guid: d1de599758bd8d446a2a044eb95e3c30, type: 3}
       propertyPath: m_Name
-      value: Enemy_FSM
+      value: Enemy_Basic
       objectReference: {fileID: 0}
     - target: {fileID: 8350297018291775548, guid: d1de599758bd8d446a2a044eb95e3c30, type: 3}
       propertyPath: m_IsActive
